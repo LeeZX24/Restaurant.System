@@ -1,13 +1,15 @@
 {
   "name": "Angular + .NET  Monorepo",
-  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
-      "version": "latest"
+      "version": "latest",
+      "moby": false
     },
     "ghcr.io/devcontainers/features/node:2.0.0": {
       "version": "lts"
     },
+    "ghcr.io/devcontainers/features/dotnet:2": {},
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "postCreateCommand": "git submodule update --init --recursive && dotnet restore Backend/Restaurant.System.Api && cd Frontend/Restaurant.System.Web && npm install",
